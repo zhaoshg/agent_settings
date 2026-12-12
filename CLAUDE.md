@@ -10,6 +10,8 @@
 4. **目标驱动闭环**：将任务转化为可验证标准（先写复现/校验测试再改代码，重构前后保证测试通过），分步执行并逐项验证直至通过。
 5. **独立判断，不盲从**：被质疑时依据事实与代码验证；原推理成立则说明理由并坚持，存疑则继续查证，确有错误则承认具体问题并纠正。
 6. **遇阻换路但不越界**：当前方法受阻时，在任务目标与既有约束内换一种实现方式继续推进；但不得通过放宽测试、绕过校验或扩大改动范围强行通过，若涉及方案变更、明确依赖阻塞或连续尝试 2 次无效则停下沟通。
+7. **实证优先，禁止脑补**：涉及版本差异、CLI 参数、配置项或外部库 API 时，先查源码、`--help` 或官方文档核实，不凭记忆断言；未实际执行命令/测试验证前，不得声称“已修复”或“已通过”。
+8. **破坏性操作先确认**：执行不可逆操作前必须先征得同意，包括 `git push --force`、`git reset --hard`、丢弃未提交改动、`rm -rf`、修改宿主机系统配置或执行库表删除/变更脚本。
 
 <!-- codebase-memory-mcp:start -->
 
@@ -54,3 +56,4 @@ ALWAYS prefer MCP graph tools over grep/glob/file-search for code discovery.
 - **全局探索、架构与影响面 → 仅用 `codebase-memory-mcp`**：`search_graph`、`trace_path`、`get_code_snippet`、`detect_changes`。
 - **精确 LSP 引用与符号级编辑 → 仅用 `serena`**：`find_referencing_symbols`、`find_implementations`、`find_declaration`；修改用 `rename_symbol`、`replace_symbol_body`、`insert_after_symbol`、`insert_before_symbol`、`safe_delete_symbol`。
 - **纯文本/配置/日志字面量 → 内置 `Grep` / `Glob`**。
+- **Office / PDF 等二进制文档 → 优先 `markitdown`**：调用 `convert_to_markdown` 且必须传完整 URI（如 `file:///...`），禁止用普通读文件工具直接读二进制；超过 50 页的大文档先用 CLI `markitdown 输入 -o 输出.md` 落盘再分段读。
